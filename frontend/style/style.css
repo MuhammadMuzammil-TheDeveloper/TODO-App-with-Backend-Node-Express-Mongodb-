@@ -1,0 +1,172 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #153677, #4e085f);
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+}
+
+.todo-app {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.todo-app h2 {
+    color: #002765;
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+.todo-app h2 i {
+    margin-left: 10px;
+    font-size: 1.5rem;
+    color: #4e085f;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    background: #edeef0;
+    border-radius: 30px;
+    padding-left: 20px;
+    margin-bottom: 25px;
+}
+
+input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 12px 0;
+    font-size: 1rem;
+    color: #333;
+}
+
+button#add-btn {
+    border: none;
+    outline: none;
+    background: #ff5945;
+    color: #fff;
+    padding: 15px 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 0 30px 30px 0;
+    transition: background 0.3s ease;
+}
+
+button#add-btn:hover {
+    background: #e04835;
+}
+
+ul {
+    list-style: none;
+    max-height: 250px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+ul::-webkit-scrollbar {
+    width: 6px;
+}
+
+ul::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+ul li {
+    position: relative;
+    font-size: 1rem;
+    padding: 12px 40px 12px 45px;
+    margin-bottom: 10px;
+    background: #f9f9f9;
+    border-radius: 5px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+ul li:hover {
+    background: #f1f1f1;
+}
+
+/* Custom Checkbox effect */
+ul li::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    border: 2px solid #555;
+    border-radius: 50%;
+}
+
+ul li.checked {
+    color: #888;
+    text-decoration: line-through;
+    background: #eef2f5;
+}
+
+ul li.checked::before {
+    border-color: #ff5945;
+    background: #ff5945;
+}
+
+ul li .delete-icon {
+    color: #ff5945;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+ul li .delete-icon:hover {
+    opacity: 1;
+}
+
+.footer-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #666;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+#clear-btn {
+    background: transparent;
+    border: 1px solid #ff5945;
+    color: #ff5945;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#clear-btn:hover {
+    background: #ff5945;
+    color: #fff;
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Todo App</title>
+    <link rel="stylesheet" href="./style/style.css">
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="todo-app">
+            <h2>To-Do List <i class="fa-solid fa-list-check"></i></h2>
+            
+            <div class="row">
+                <input type="text" id="input-box" placeholder="Add your new task...">
+                <button id="add-btn"><i class="fa-solid fa-plus"></i> Add</button>
+            </div>
+
+            <ul id="list-container">
+                <!-- Tasks will be dynamically added here -->
+            </ul>
+
+            <div class="footer-stats">
+                <span id="task-counter">You have 0 pending tasks</span>
+                <button id="clear-btn">Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./app/app.js"></script>
+</body>
+</html>
