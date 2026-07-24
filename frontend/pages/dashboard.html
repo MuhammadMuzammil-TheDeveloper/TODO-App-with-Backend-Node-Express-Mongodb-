@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="../style/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div>
+                <h2>MyBrand</h2>
+                <ul class="sidebar-links">
+                    <li class="active">Dashboard</li>
+                    <li>Profile</li>
+                    <li>Settings</li>
+                </ul>
+            </div>
+            <button class="logout-btn" id="logout-btn">Logout</button>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Welcome, <span id="user-name">User</span>!</h1>
+                <p id="current-date"></p>
+            </header>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Total Users</h3>
+                    <p id="total-users">--</p>
+                </div>
+                <div class="card">
+                    <h3>Active Sessions</h3>
+                    <p id="active-sessions">--</p>
+                </div>
+                <div class="card">
+                    <h3>System Status</h3>
+                    <p style="color: #2ecc71; font-size: 1.4rem;">Online</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+   <script></script>
+</body>
+</html>
