@@ -4,6 +4,7 @@ import bcrypt from "bcrypt";
 import cors from "cors"
 import { setServers } from "dns";
 import StdModel from "./schema/stdSchema.js";
+import { json } from "stream/consumers";
 
 const app = express();
 
@@ -24,7 +25,7 @@ app.post("/singUp", async (req, res) => {
     const userExisting = await StdModel.findOne({ email });
 
     if (userExisting) {
-      return res.status(409).send({
+      return res.status(409).json({
         message: "User Already Exist",
       });
     }
@@ -33,11 +34,11 @@ app.post("/singUp", async (req, res) => {
       ...req.body,
       password: hashedPassword,
     });
-    res.status(201).send({
+    res.status(201).json({
       message: "USER CREATED ",
     });
   } catch (err) {
-    res.status(500).send({
+    res.status(500).json({
       message: "Internel Server Error",
     });
   }
@@ -49,8 +50,9 @@ app.post("/login", async (req, res) => {
     const userExisting = await StdModel.findOne({ email });
 
     if (!userExisting) {
-      return res.status(401).send({
+      return res.status(404).json({
         message: "User doesn't exist",
+        success : false
       });
     }
 
@@ -60,18 +62,21 @@ app.post("/login", async (req, res) => {
     );
 
     if (!isPasswordMatch) {
-      return res.status(401).send({
+      return res.status(401).json({
         message: "Invalid Email or Password",
+        success : false
       });
     }
 
-    return res.status(200).send({
+    return res.status(200).json({
       message: "User Logged In Successfully",
+        success : true
     });
   } catch (err) {
      console.error(err);
-    return res.status(500).send({
+    return res.status(500).json({
       message: "Internal Server Error",
+        success : false
     });
   }
 });
