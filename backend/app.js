@@ -3,7 +3,8 @@ import mongoose from "mongoose";
 import bcrypt from "bcrypt";
 import cors from "cors";
 import { setServers } from "dns";
-import StdModel from "./schema/stdSchema.js";
+import StdModel from "./models/stdSchema.js";
+import TodoModel from "./models/stdSchema.js";
 import { json } from "stream/consumers";
 
 const app = express();
@@ -86,22 +87,44 @@ app.post("/login", async (req, res) => {
 app.get("/single-user/:id", async (req, res) => {
   try {
     const Id = req.params.id;
-    const userData = await StdModel.findById(id);
+    console.log(Id);
+    const userData = await StdModel.findById(Id);
     if (userData) {
-      req.json({
+      res.json({
         message: "Ftech Single User",
         data: userData,
-        success: ture,
+        success: true,
       });
     }
   } catch (error) {
     res.json({
-    message : error || "Something went wrong",
-    data:null,
-    success : false
-    })
+      message: error || "Something went wrong",
+      data: null,
+      success: false,
+    });
   }
 });
+
+// CRUD
+
+app.post("/todo", async (req, res) => {
+  try {
+    const body = req.body;
+    await TodoModel.create(body);
+    res.json({
+      message: "todo created!",
+      success: true,
+    });
+  } catch (error) {
+    res.json({
+      message: error.message,
+      success: false,
+    });
+  }
+});
+app.get("/todo", (req, res) => {});
+app.put("/todo", (req, res) => {});
+app.delete("/todo", (req, res) => {});
 
 app.listen(5000, () => {
   console.log("Sever Running successfully ");
