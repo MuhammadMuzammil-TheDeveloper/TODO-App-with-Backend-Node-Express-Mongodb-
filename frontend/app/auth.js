@@ -1,4 +1,11 @@
-console.log(window.location.href);
+const authCheck = (() => {
+  const userId = localStorage.getItem('userID')
+  if(userId){
+    return window.location.replace("../pages/dashboard.html")
+  }
+})()
+
+// console.log(window.location.href);
 const loginBtn = document.getElementById("loginBtn");
 const signupBtn = document.getElementById("signUp");
 console.log(signupBtn)
@@ -35,7 +42,9 @@ loginBtn.addEventListener("click", async () => {
       return;
     }
     location.href = "../pages/dashboard.html";
-    console.log(data.success);
+    localStorage.setItem("userID", data.userDetails._id)
+    console.log(data.userDetails._id);
+    console.log(data.userDetails);
   } catch (error) {
     alert("Something went wrong. Please try again.");
     console.error(error);
@@ -77,6 +86,8 @@ if(signupBtn){
     }
   });
 }
+
+
 
 
 
