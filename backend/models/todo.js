@@ -5,7 +5,11 @@ const todoSchema = mongoose.Schema(
     title: { type: String },
     desc: { type: String, default: "Hello its description" },
     priority: { type: String },
-    dueData: { type: String, default: new Date() },
+    dueDate: { type: String, default: new Date() },
+    uId: { type: mongoose.Schema.ObjectId,
+      ref : "students",
+      required: true
+     },
   },
   { timestamps: true },
 );

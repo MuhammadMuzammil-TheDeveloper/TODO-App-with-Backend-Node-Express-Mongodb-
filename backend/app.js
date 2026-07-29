@@ -4,7 +4,7 @@ import bcrypt from "bcrypt";
 import cors from "cors";
 import { setServers } from "dns";
 import StdModel from "./models/stdSchema.js";
-import TodoModel from "./models/stdSchema.js";
+import TodoModel from "./models/todo.js";
 import { json } from "stream/consumers";
 
 const app = express();
@@ -110,6 +110,7 @@ app.get("/single-user/:id", async (req, res) => {
 app.post("/todo", async (req, res) => {
   try {
     const body = req.body;
+    console.log(body);
     await TodoModel.create(body);
     res.json({
       message: "todo created!",
@@ -122,7 +123,25 @@ app.post("/todo", async (req, res) => {
     });
   }
 });
-app.get("/todo", (req, res) => {});
+app.get("/todo/:uId", async (req, res) => {
+  try {
+    console.log(req.params.uId);
+    const uId = req.params.uId;
+    const allTodo = await TodoModel.find({ uId });
+    console.log(allTodo);
+    res.json({
+      message: "Fetch all todos",
+      success: true,
+      data: allTodo,
+    });
+  } catch (error) {
+     res.json({
+      message: "Something went wrong",
+      success: false,
+      data: null,
+    });
+  }
+});
 app.put("/todo", (req, res) => {});
 app.delete("/todo", (req, res) => {});
 
