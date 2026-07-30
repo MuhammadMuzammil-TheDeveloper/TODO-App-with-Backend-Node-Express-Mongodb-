@@ -40,9 +40,9 @@ const createTodo = async () => {
       dueDate: date,
       uId: uId,
     };
-    if(!title || !desc || !priority || !date){
-      alert("fill all filed")
-      return
+    if (!title || !desc || !priority || !date) {
+      alert("fill all filed");
+      return;
     }
     const res = await fetch(`${baseURL}todo`, {
       method: "POST",
@@ -53,7 +53,7 @@ const createTodo = async () => {
       return alert(res.message);
     }
     alert(res.message);
-    getTodo()
+    getTodo();
     document
       .querySelectorAll(".todo-element")
       .forEach((input) => (input.value = ""));
@@ -63,20 +63,20 @@ const createTodo = async () => {
   }
 };
 
-const getTodo = (async () => {
-    try {
-      const uId = localStorage.getItem("userID");
-      console.log(uId);
-      const todoResponce = await fetch(`${baseURL}todo/${uId}`);
-      const data = await todoResponce.json();
-      console.log(data);
+const getTodo = async () => {
+  try {
+    const uId = localStorage.getItem("userID");
+    console.log(uId);
+    const todoResponce = await fetch(`${baseURL}todo/${uId}`);
+    const data = await todoResponce.json();
+    console.log(data);
 
-      // console.log(data.data[0])
-      const response  = data.data;
-      const parentCard = document.querySelector('.parentCard')
-      parentCard.innerHTML = ""
-      for (var i = 0; i < response .length; i++) {
-        const card = `
+    // console.log(data.data[0])
+    const response = data.data;
+    const parentCard = document.querySelector(".parentCard");
+    parentCard.innerHTML = "";
+    for (var i = 0; i < response.length; i++) {
+      const card = `
         <div class="todo-card">
         <div class="todo-content">
                   <h3>${response[i].title}</h3>
@@ -93,15 +93,14 @@ const getTodo = (async () => {
                   <button class="delete" onclick="deleteTodo('${response[i]._id}')">Delete</button>
               </div>
               </div>`;
-              parentCard.innerHTML += card
-      }
-    } catch (error) {
-      alert(error);
-      return;
+      parentCard.innerHTML += card;
     }
-});
-getTodo()
-
+  } catch (error) {
+    alert(error);
+    return;
+  }
+};
+getTodo();
 
 const deleteTodo = async (noteId) => {
   try {
@@ -123,7 +122,20 @@ const deleteTodo = async (noteId) => {
   }
 };
 
+// const editTodo = async (noteId) => {};
 
-const editTodo = async (noteId) =>{
-  
-}
+const editTodo = (noteId) => {
+  const editTitle = document.getElementById('editTitle').value
+  const editDesc = document.getElementById('editDesc').value
+  const editPriority = document.getElementById('editPriority').value
+  const editDate = document.getElementById('editDate').value
+
+  console.log(editDate, editDesc, editPriority, editTitle )
+  console.log(noteId)
+  document.getElementById("editModal").classList.add("active");
+};
+
+
+const closeModal = () => {
+  document.getElementById("editModal").classList.remove("active");
+};

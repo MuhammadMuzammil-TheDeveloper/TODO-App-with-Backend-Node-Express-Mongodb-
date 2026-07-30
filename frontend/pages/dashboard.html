@@ -74,7 +74,48 @@
     </section>
 
 </div>
+<div class="modal-overlay" id="editModal">
+  <div class="edit-modal">
+    <h2>Edit Todo</h2>
 
+    <input
+      type="text"
+      id="editTitle"
+      class="todo-element"
+      placeholder="Todo Title"
+    />
+
+    <textarea
+      id="editDesc"
+      class="todo-element"
+      placeholder="Description"
+      rows="4"
+    ></textarea>
+
+    <select id="editPriority" class="todo-element">
+      <option value="">Select Priority</option>
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+
+    <input
+      type="date"
+      id="editDate"
+      class="todo-element"
+    />
+
+    <div class="modal-btns">
+      <button class="cancel-btn" onclick="closeModal()">
+        Cancel
+      </button>
+
+      <button class="save-btn" onclick="updateTodo()">
+        Save Changes
+      </button>
+    </div>
+  </div>
+</div>
 </body>
 <script src="../app/dashboard.js"></script>
 </html>
