@@ -40,6 +40,10 @@ const createTodo = async () => {
       dueDate: date,
       uId: uId,
     };
+    if(!title || !desc || !priority || !date){
+      alert("fill all filed")
+      return
+    }
     const res = await fetch(`${baseURL}todo`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -49,6 +53,7 @@ const createTodo = async () => {
       return alert(res.message);
     }
     alert(res.message);
+    getTodo()
     document
       .querySelectorAll(".todo-element")
       .forEach((input) => (input.value = ""));
@@ -58,37 +63,67 @@ const createTodo = async () => {
   }
 };
 
-  const getTodo = (async () => {
+const getTodo = (async () => {
     try {
       const uId = localStorage.getItem("userID");
       console.log(uId);
-      const getTodo = await fetch(`${baseURL}todo/${uId}`);
-      const data = await getTodo.json();
+      const todoResponce = await fetch(`${baseURL}todo/${uId}`);
+      const data = await todoResponce.json();
       console.log(data);
 
       // console.log(data.data[0])
-      const allTodos = data.data;
-      const todoCard = document.getElementsByClassName('todo-card')
-      for (var i = 0; i < allTodos.length; i++) {
+      const response  = data.data;
+      const parentCard = document.querySelector('.parentCard')
+      parentCard.innerHTML = ""
+      for (var i = 0; i < response .length; i++) {
         const card = `
+        <div class="todo-card">
         <div class="todo-content">
-                  <h3>${allTodos[i].title}</h3>
-                  <p>>${allTodos[i].desc}</p>
+                  <h3>${response[i].title}</h3>
+                  <p>${response[i].desc}</p>
 
                   <div class="meta">
-                      <span class="priority high">${allTodos[i].priority}></span>
-                      <span>${allTodos[i].dueDate}></span>
+                      <span class="priority high">${response[i].priority}</span>
+                      <span>${response[i].dueDate}</span>
                   </div>
               </div>
 
               <div class="actions">
-                  <button class="edit">Edit</button>
-                  <button class="delete">Delete</button>
+                  <button class="edit" onclick="editTodo('${response[i]._id}')">Edit</button>
+                  <button class="delete" onclick="deleteTodo('${response[i]._id}')">Delete</button>
+              </div>
               </div>`;
-              todoCard.innerHTML += card
+              parentCard.innerHTML += card
       }
     } catch (error) {
       alert(error);
       return;
     }
-  })();
+});
+getTodo()
+
+
+const deleteTodo = async (noteId) => {
+  try {
+    const response = await fetch(`${baseURL}todo/${noteId}`, {
+      method: "DELETE",
+    });
+
+    const data = await response.json();
+
+    if (!data.success) {
+      return alert(data.message);
+    }
+
+    alert(data.message);
+
+    getTodo();
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+
+const editTodo = async (noteId) =>{
+  
+}

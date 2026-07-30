@@ -135,15 +135,32 @@ app.get("/todo/:uId", async (req, res) => {
       data: allTodo,
     });
   } catch (error) {
-     res.json({
+    res.json({
       message: "Something went wrong",
       success: false,
       data: null,
     });
   }
 });
-app.put("/todo", (req, res) => {});
-app.delete("/todo", (req, res) => {});
+app.put("/todo", (req, res) => {
+  
+});
+
+app.delete("/todo/:id", async (req, res) => {
+  try {
+    const id = req.params.id;
+    await TodoModel.findByIdAndDelete(id);
+    res.json({
+      message: "todo deleted!",
+      success: true,
+    });
+  } catch (error) {
+     res.json({
+      message: "Somethid went wrong",
+      success: false,
+    });
+  }
+});
 
 app.listen(5000, () => {
   console.log("Sever Running successfully ");
