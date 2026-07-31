@@ -142,8 +142,30 @@ app.get("/todo/:uId", async (req, res) => {
     });
   }
 });
-app.put("/todo", (req, res) => {
-  
+app.put("/todo/:uId", async (req, res) => {
+  try {
+    const uId = req.params.uId;
+    const updateTodo = await TodoModel.findByIdAndUpdate(uId, req.body, {
+      new: true,
+    });
+    if (!updatedTodo) {
+      return res.status(404).json({
+        success: false,
+        message: "Todo not found",
+      });
+    }
+
+    res.json({
+      success: true,
+      message: "Todo updated successfully",
+      data: updatedTodo,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
 });
 
 app.delete("/todo/:id", async (req, res) => {
@@ -155,7 +177,7 @@ app.delete("/todo/:id", async (req, res) => {
       success: true,
     });
   } catch (error) {
-     res.json({
+    res.json({
       message: "Somethid went wrong",
       success: false,
     });

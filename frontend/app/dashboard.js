@@ -125,13 +125,21 @@ const deleteTodo = async (noteId) => {
 // const editTodo = async (noteId) => {};
 
 const editTodo = (noteId) => {
-  const editTitle = document.getElementById('editTitle').value
-  const editDesc = document.getElementById('editDesc').value
-  const editPriority = document.getElementById('editPriority').value
-  const editDate = document.getElementById('editDate').value
 
-  console.log(editDate, editDesc, editPriority, editTitle )
-  console.log(noteId)
+  editTodoId = noteId;
+
+  const todo = allTodos.find(item => item._id === noteId);
+
+  if (!todo) {
+    return alert("Todo not found");
+  }
+
+  document.getElementById("editTitle").value = todo.title;
+  document.getElementById("editDesc").value = todo.desc;
+  document.getElementById("editPriority").value = todo.priority;
+  document.getElementById("editDate").value = todo.dueDate;
+
+  // document.getElementById("editModal").classList.add("active");
   document.getElementById("editModal").classList.add("active");
 };
 
