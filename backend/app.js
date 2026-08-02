@@ -145,9 +145,7 @@ app.get("/todo/:uId", async (req, res) => {
 app.put("/todo/:uId", async (req, res) => {
   try {
     const uId = req.params.uId;
-    const updateTodo = await TodoModel.findByIdAndUpdate(uId, req.body, {
-      new: true,
-    });
+    const updatedTodo = await TodoModel.findByIdAndUpdate(uId, req.body,);
     if (!updatedTodo) {
       return res.status(404).json({
         success: false,

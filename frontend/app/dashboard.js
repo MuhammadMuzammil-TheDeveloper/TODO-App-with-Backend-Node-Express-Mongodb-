@@ -89,7 +89,15 @@ const getTodo = async () => {
               </div>
 
               <div class="actions">
-                  <button class="edit" onclick="editTodo('${response[i]._id}')">Edit</button>
+              <button class="edit" onclick="openModal(
+    '${response[i]._id}',
+    '${response[i].title}',
+    '${response[i].desc}',
+    '${response[i].priority}',
+    '${response[i].dueDate}'
+)">
+    Edit
+</button>
                   <button class="delete" onclick="deleteTodo('${response[i]._id}')">Delete</button>
               </div>
               </div>`;
@@ -121,29 +129,47 @@ const deleteTodo = async (noteId) => {
     console.error(error);
   }
 };
+let curentTodoId = "";
+function openModal(_id, title, desc, priority, date) {
+  editModal.classList.add("active");
+  curentTodoId = _id;
+  console.log(_id);
+  document.getElementById("editTitle").value = title;
+  document.getElementById("editDesc").value = desc;
+  document.getElementById("editPriority").value = priority;
+  document.getElementById("editDate").value = date;
+}
 
-// const editTodo = async (noteId) => {};
-
-const editTodo = (noteId) => {
-
-  editTodoId = noteId;
-
-  const todo = allTodos.find(item => item._id === noteId);
-
-  if (!todo) {
-    return alert("Todo not found");
+const updateTodo = async () => {
+  try {
+    const updatedData = {
+      title: document.getElementById("editTitle").value,
+      desc: document.getElementById("editDesc").value,
+      priority: document.getElementById("editPriority").value,
+      dueDate: document.getElementById("editDate").value,
+    };
+    console.log(curentTodoId);
+    console.log(updatedData);
+    const res = await fetch(`${baseURL}todo/${curentTodoId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(updatedData),
+    });
+    const data = await res.json();
+    if (!data.success) {
+      alert(data.message);
+      return;
+    }
+    alert(data.message);
+    closeModal();
+    getTodo();
+  } catch (error) {
+    console.log(error || "something went wrong")
   }
-
-  document.getElementById("editTitle").value = todo.title;
-  document.getElementById("editDesc").value = todo.desc;
-  document.getElementById("editPriority").value = todo.priority;
-  document.getElementById("editDate").value = todo.dueDate;
-
-  // document.getElementById("editModal").classList.add("active");
-  document.getElementById("editModal").classList.add("active");
 };
 
-
-const closeModal = () => {
-  document.getElementById("editModal").classList.remove("active");
-};
+function closeModal() {
+  editModal.classList.remove("active");
+}
